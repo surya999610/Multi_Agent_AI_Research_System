@@ -1,0 +1,37 @@
+
+# LangChain core and framework
+langchain
+langchain-core
+langchain-community
+
+# OpenAI integration
+langchain-openai
+openai
+
+# Mistral AI integration
+langchain-mistralai
+mistralai
+
+# Tavily search integration
+langchain-tavily
+tavily-python
+
+# Multi-agent orchestration and ReAct
+langgraph
+
+# Web scraping
+beautifulsoup4
+requests
+lxml
+
+# Environment variables
+python-dotenv
+
+# Data validation
+pydantic
+
+# Async HTTP requests
+httpx
+
+# Jupyter notebook support
+ipykernel

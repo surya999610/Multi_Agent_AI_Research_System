@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Multi-Agent Research</h1>
+        <p class="lede">Four agents search the web, read the best source, write a report and review it.</p>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite" data-state="idle">Ready</p>
+    </header>
+
+    <form id="research-form" class="ask" novalidate>
+      <label class="sr-only" for="topic">Research topic</label>
+      <input id="topic" name="topic" type="text" autocomplete="off" maxlength="200"
+             placeholder="What should the agents research?" required>
+      <button id="run-btn" type="submit" data-mode="start">Start research</button>
+    </form>
+    <p id="form-error" class="form-error" role="alert" hidden></p>
+
+    <main class="layout">
+      <aside class="pipeline" aria-label="Pipeline progress">
+        <ol id="rail" class="rail"></ol>
+      </aside>
+
+      <section class="result" aria-label="Results">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Result sections">
+            <button class="tab" role="tab" id="tab-report" data-tab="report" aria-controls="panel-report" aria-selected="false" tabindex="-1" disabled>Report</button>
+            <button class="tab" role="tab" id="tab-feedback" data-tab="feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1" disabled>Critic feedback</button>
+            <button class="tab" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1" disabled>Research notes</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="copy-btn" class="ghost" disabled>Copy</button>
+            <button type="button" id="download-btn" class="ghost" disabled>Download .md</button>
+          </div>
+        </div>
+
+        <div class="body">
+          <div id="alert-slot"></div>
+
+          <div id="panel-empty" class="panel empty">
+            <h2 id="empty-title">Start with a topic</h2>
+            <p id="empty-text">Progress appears on the left as each agent works. The finished report, the critic's review and the raw research notes appear here.</p>
+            <div id="chips" class="chips">
+              <span class="chips-label">Try:</span>
+            </div>
+          </div>
+
+          <div id="panel-report" class="panel prose" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden></div>
+          <div id="panel-feedback" class="panel prose" role="tabpanel" aria-labelledby="tab-feedback" tabindex="0" hidden></div>
+          <div id="panel-notes" class="panel notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
